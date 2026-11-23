@@ -16,15 +16,35 @@ class TestAnalise(unittest.TestCase):
     def test_preso(self):
         self.assertEqual(analise(gerar("preso", 5)), "preso")
 
-    def test_normal_nao_e_preso(self):
-        self.assertNotEqual(analise(gerar("normal", 20)), "preso")
+    def test_normal(self):
+        self.assertEqual(analise(gerar("normal", 60)), "normal")
+
+    def test_ruido(self):
+        self.assertEqual(analise(gerar("ruido", 60)), "ruido")
+
+    def test_pico(self):
+        self.assertEqual(analise(gerar("pico", 60)), "pico")
+
+    def test_deriva(self):
+        self.assertEqual(analise(gerar("deriva", 60)), "deriva")
 
     def test_poucas_leituras(self):
         self.assertEqual(analise(gerar("preso", 4)), "sem dados")
 
+    def test_so_o_preso_se_decide_com_menos_de_60(self):
+        self.assertEqual(analise(gerar("pico", 20)), "sem dados")
+
     def test_deixa_de_estar_preso(self):
         leituras = gerar("preso", 5) + [(23.0, 60.0)]
         self.assertNotEqual(analise(leituras), "preso")
+
+    def test_varias_sementes(self):
+        # os limites tem margem curta em alguns modos: confirma que nao dependem da semente 42
+        for semente in range(50):
+            random.seed(semente)
+            for modo in ("preso", "normal", "ruido", "pico", "deriva"):
+                with self.subTest(semente=semente, modo=modo):
+                    self.assertEqual(analise(gerar(modo, 60)), modo)
 
 
 if __name__ == "__main__":
