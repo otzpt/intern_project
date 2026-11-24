@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import database as db
+from .analise import JANELA, analise, classificar
 from .leitura import ErroSensor, parse_linha
 
 PORTA = os.getenv("PORTA_SERIE", "/dev/ttyACM0")#/dev/ttyACM0" | hardcoded old port
@@ -126,9 +127,26 @@ def _utc(d):
     return d.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
-# minimo, media e maximo: ultimos N minutos ou um periodo (de/ate)
+# estado do ambiente (quente, frio, humido, seco, perigo ou normal) a partir da media dos ultimos 15 min
 @app.get("/estatisticas")
-def estatisticas(
+def estatisticas():
+    temperatura, humidade = db.media()
+    if temperatura is None:
+        raise HTTPException(404, "sem leituras nos ultimos 15 min")
+    return {"temperatura": temperatura, "humidade": humidade, "estado": classificar(temperatura, humidade)}
+
+
+# como o sensor se comporta nas ultimas leituras (normal, ruido, pico, deriva, preso ou sem dados)
+@app.get("/analise")
+def analisar():
+    # ultimas() vem da mais nova para a mais antiga e com a hora; analise() quer o contrario e so os valores
+    leituras = [(t, h) for _, t, h in reversed(db.ultimas(JANELA))]
+    return {"leituras": len(leituras), "sensor": analise(leituras)}
+
+
+# minimo, media e maximo: ultimos N minutos ou um periodo (de/ate)
+@app.get("/resumo")
+def resumo(
     minutos: int = Query(60, ge=1, le=10080),
     de: datetime | None = None,
     ate: datetime | None = None,

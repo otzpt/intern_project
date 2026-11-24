@@ -11,13 +11,14 @@ paths = [
     ("/estado", 200),
     ("/historico", 200),
     ("/medias", 200),
+    ("/analise", 200),
     ("/medias?passo=7", 422),
     ("/medias?passo=0", 422),
     ("/nada", 404),
     # dependem do Arduino: 200 com leituras recentes, 404 (ou 503 em "/") sem elas
     ("/", 200),
     ("/media", 200),
-    ("/estatisticas", 200),
+    ("/resumo", 200),
 ]
 fail = 0
 passes = 0

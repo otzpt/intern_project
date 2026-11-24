@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from server.analise import analise
+from server.analise import analise, classificar
 from tests.simulador import MODOS
 
 
@@ -45,6 +45,28 @@ class TestAnalise(unittest.TestCase):
             for modo in ("preso", "normal", "ruido", "pico", "deriva"):
                 with self.subTest(semente=semente, modo=modo):
                     self.assertEqual(analise(gerar(modo, 60)), modo)
+
+
+class TestClassificar(unittest.TestCase):
+    def test_estados(self):
+        casos = [
+            ((22, 50), "normal"),
+            ((30, 50), "quente"),
+            ((12, 50), "frio"),
+            ((22, 80), "humido"),
+            ((22, 20), "seco"),
+            ((40, 50), "perigo"),
+            ((3, 50), "perigo"),
+            ((22, 95), "perigo"),
+            ((22, 10), "perigo"),
+            ((30, 95), "perigo"),  # perigo ganha a quente e a humido
+        ]
+        for (t, h), esperado in casos:
+            with self.subTest(t=t, h=h):
+                self.assertEqual(classificar(t, h), esperado)
+
+    def test_o_valor_do_simulador_e_normal(self):
+        self.assertEqual(classificar(22.0, 60.0), "normal")
 
 
 if __name__ == "__main__":

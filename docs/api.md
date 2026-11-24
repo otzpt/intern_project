@@ -34,7 +34,27 @@ Média das leituras guardadas nos últimos 15 minutos.
 
 Devolve `404` com `{"detail": "sem leituras nos ultimos 15 min"}` quando a janela não tem leituras. A média só conta as leituras que existem, por isso logo a seguir ao arranque cobre menos de 15 minutos.
 
-### `GET /estatisticas?minutos=60`
+### `GET /estatisticas`
+
+Estado do ambiente, calculado sobre a média dos últimos 15 minutos (a mesma de `/media`).
+
+```json
+{"temperatura": 31.0, "humidade": 50.0, "estado": "quente"}
+```
+
+`estado` é um de `perigo`, `quente`, `frio`, `humido`, `seco` ou `normal`, por esta ordem de prioridade. Os limites estão em `server/analise.py` (`classificar`) e são uma escolha, não foram medidos. Devolve `404` quando não há leituras nos últimos 15 minutos.
+
+### `GET /analise`
+
+Como o sensor se comporta, sobre as últimas 60 leituras (`server/analise.py`, `analise`).
+
+```json
+{"leituras": 60, "sensor": "normal"}
+```
+
+`sensor` é `preso` (5 leituras iguais), `pico`, `deriva`, `ruido`, `normal`, ou `sem dados` (menos de 60 leituras, exceto `preso`, que se decide com 5). Os limites foram medidos com `tests/simulador.py`, não com o DHT22 real. Responde sempre `200`.
+
+### `GET /resumo?minutos=60`
 
 Mínimo, média e máximo das leituras guardadas. `minutos` é um inteiro de 1 a 10080 (por defeito 60): a janela termina agora. Em alternativa, `de` e `ate` escolhem um período fixo, como datas ISO 8601 (`2026-11-09T00:00:00Z`, sem fuso conta como UTC). `de` está incluído, `ate` está excluído, e `minutos` é ignorado quando `de` é dado. Qualquer valor inválido devolve `422`.
 
@@ -56,7 +76,7 @@ As últimas `n` leituras guardadas, da mais antiga para a mais nova. `n` é um i
 
 ### `GET /medias?n=30&passo=1`
 
-Médias em blocos de `passo` minutos, os últimos `n` blocos que têm leituras, do mais antigo para o mais novo. `n` tem os mesmos limites que em `/historico`. `passo` é um inteiro de 1 a 60 que divide 60 (1, 5, 15, 30, 60, ...), caso contrário devolve `422`. `de` e `ate` limitam o período como em `/estatisticas`.
+Médias em blocos de `passo` minutos, os últimos `n` blocos que têm leituras, do mais antigo para o mais novo. `n` tem os mesmos limites que em `/historico`. `passo` é um inteiro de 1 a 60 que divide 60 (1, 5, 15, 30, 60, ...), caso contrário devolve `422`. `de` e `ate` limitam o período como em `/resumo`.
 
 ```json
 [{"minuto": "2026-11-06 12:54", "temperatura": 22.9, "humidade": 39.5}]
@@ -77,7 +97,7 @@ O que o servidor guarda e o estado do Arduino. Responde sempre `200`, mesmo sem 
 
 ### `GET /live`
 
-Página HTML (`server/static/live.html`) com barra lateral e quatro secções, escolhidas pelo `#` do endereço (`#ao_vivo`, `#estatisticas`, `#dia`, `#sistema`). *Ao vivo*: pede `/` e `/media` todos os segundos e `/historico?n=60` de 5 em 5 s; mostra os valores atuais com a diferença para a média de 15 min, o mínimo e máximo da última hora e as últimas 60 leituras. *Estatísticas*: um seletor de período (15 min, 1 h, 6 h, 24 h, 7 dias) que pede `/estatisticas` de 5 em 5 s e `/medias` de 60 em 60 s. *Dia*: seletor de dia (últimos 7 dias, em hora local) com as estatísticas desse dia e médias de 15 min. *Sistema*: tabela com o que `/estado` devolve, de 5 em 5 s. Os ficheiros estáticos são servidos em `/static`.
+Página HTML (`server/static/live.html`) com barra lateral e cinco secções, escolhidas pelo `#` do endereço (`#ao_vivo`, `#estatisticas`, `#dia`, `#analise`, `#sistema`). *Ao vivo*: pede `/` e `/media` todos os segundos e `/historico?n=60` de 5 em 5 s; mostra os valores atuais com a diferença para a média de 15 min, o mínimo e máximo da última hora e as últimas 60 leituras. *Estatísticas*: um seletor de período (15 min, 1 h, 6 h, 24 h, 7 dias) que pede `/resumo` de 5 em 5 s e `/medias` de 60 em 60 s. *Dia*: seletor de dia (últimos 7 dias, em hora local) com as estatísticas desse dia e médias de 15 min. *Analise*: tabela com o estado do ambiente (`/estatisticas`) e o veredicto do sensor (`/analise`), de 5 em 5 s. *Sistema*: tabela com o que `/estado` devolve, de 5 em 5 s. Os ficheiros estáticos são servidos em `/static`.
 
 ## Base de dados
 

@@ -9,6 +9,30 @@ LIMITE_PICO = 6        # graus de afastamento da mediana; pico >= 10.9, ruido <=
 LIMITE_DERIVA = 0.03   # pontos de humidade por leitura; deriva 0.040 a 0.059, ruido ate 0.021
 LIMITE_RUIDO = 0.4     # desvio padrao da temperatura; ruido >= 0.60, normal <= 0.254
 
+# Limites do ambiente (sala interior). Sao uma escolha minha, nao medidas: ajustar a sala real.
+PERIGO_TEMP = (5, 35)    # fora disto (<= ou >=) e perigo
+PERIGO_HUM = (15, 90)
+FRIO = 16
+QUENTE = 28
+SECO = 30
+HUMIDO = 70
+
+
+def classificar(temperatura, humidade):
+    """Estado do ambiente a partir de uma temperatura e humidade (por exemplo a media de 15 min)."""
+    if (temperatura <= PERIGO_TEMP[0] or temperatura >= PERIGO_TEMP[1]
+            or humidade <= PERIGO_HUM[0] or humidade >= PERIGO_HUM[1]):
+        return "perigo"
+    if temperatura >= QUENTE:
+        return "quente"
+    if temperatura <= FRIO:
+        return "frio"
+    if humidade >= HUMIDO:
+        return "humido"
+    if humidade <= SECO:
+        return "seco"
+    return "normal"
+
 
 def analise(leituras):
     """leituras: lista de (temperatura, humidade), da mais antiga para a mais recente."""

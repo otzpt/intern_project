@@ -61,7 +61,7 @@ setInterval(atualizar, 1000);
 // minimo e maximo da ultima hora, por baixo da diferenca para a media
 async function atualizarUltimaHora() {
   try {
-    const r = await fetch("/estatisticas?minutos=60");
+    const r = await fetch("/resumo?minutos=60");
     if (!r.ok) return;
 
     const d = await r.json();
@@ -306,7 +306,7 @@ async function preencherEstatisticas(url, prefixo, nota, texto) {
 
 function carregarPeriodo() {
   const b = botaoPeriodo();
-  preencherEstatisticas(`/estatisticas?minutos=${b.dataset.minutos}`, "periodo", document.getElementById("stats_n"), `nos ultimos ${b.textContent}`);
+  preencherEstatisticas(`/resumo?minutos=${b.dataset.minutos}`, "periodo", document.getElementById("stats_n"), `nos ultimos ${b.textContent}`);
 }
 
 carregarPeriodo();
@@ -336,7 +336,7 @@ function carregarDia() {
   if (!diaData.value) return;
 
   const limites = limitesDia(diaData.value);
-  preencherEstatisticas(`/estatisticas?${limites}`, "dia", document.getElementById("dia_n"), "neste dia");
+  preencherEstatisticas(`/resumo?${limites}`, "dia", document.getElementById("dia_n"), "neste dia");
   carregar(`/medias?n=96&passo=15&${limites}`, "minuto", GRAFICOS_DIA);
 }
 
@@ -389,3 +389,36 @@ async function carregarSistema() {
 
 carregarSistema();
 setInterval(carregarSistema, 5000);
+
+// --- Analise: estado do ambiente e comportamento do sensor ---
+async function carregarAnalise() {
+  const nota = document.getElementById("analise_nota");
+  let e, a, ambiente, sensor;
+  try {
+    [e, a] = await Promise.all([fetch("/estatisticas"), fetch("/analise")]);
+    ambiente = await e.json();
+    sensor = await a.json();
+  } catch (err) {
+    nota.textContent = "Sem ligacao ao servidor";
+    return;
+  }
+
+  // so aqui o servidor respondeu; se faltar o campo "estado" e um servidor antigo, sem reiniciar
+  if (e.ok && !ambiente.estado) {
+    nota.textContent = "O servidor e uma versao antiga: reinicia-o";
+    return;
+  }
+
+  if (e.ok) {
+    document.getElementById("a_ambiente").textContent = ambiente.estado;
+    document.getElementById("a_temperatura").textContent = `${ambiente.temperatura.toFixed(1)} °C`;
+    document.getElementById("a_humidade").textContent = `${ambiente.humidade.toFixed(1)} %`;
+  } else {
+    for (const id of ["a_ambiente", "a_temperatura", "a_humidade"]) document.getElementById(id).textContent = "--";
+  }
+  document.getElementById("a_sensor").textContent = a.ok ? `${sensor.sensor} (${sensor.leituras} leituras)` : "--";
+  nota.textContent = e.ok ? `Atualizado as ${new Date().toLocaleTimeString("pt-PT")}` : ambiente.detail;
+}
+
+carregarAnalise();
+setInterval(carregarAnalise, 5000);

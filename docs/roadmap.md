@@ -6,7 +6,7 @@ Propostas, não compromissos. Cada item diz o que mudaria no código.
 
 - DHT22 num Arduino, uma linha por leitura pela porta série
 - O servidor lê a porta, volta a ligar quando o cabo é desligado e guarda as leituras válidas em SQLite
-- Rotas `/`, `/media`, `/estatisticas`, `/historico`, `/medias`, `/live`
+- Rotas `/`, `/media`, `/resumo`, `/historico`, `/medias`, `/live`
 - Página ao vivo com gráficos, médias, estatísticas, seletor de dia e modo escuro
 - Leituras com mais de 7 dias apagadas, testes de `unittest`
 
@@ -16,7 +16,7 @@ O formato da linha está fixo em dois números: `parse_linha` em `server/leitura
 
 1. Escolher um formato de linha que possa crescer, por exemplo `temperatura=21.9,humidade=39.7,co2=612`.
 2. Atualizar o parser em `server/leitura.py` e a tabela em `server/database.py` (a `reads.db` existente precisa de migração).
-3. Acrescentar os novos campos a `/`, `/historico`, `/medias`, `/estatisticas` e a `docs/api.md`.
+3. Acrescentar os novos campos a `/`, `/historico`, `/medias`, `/resumo` e a `docs/api.md`.
 4. Acrescentar um gráfico por grandeza em `server/static/live.html` e uma entrada em `GRAFICOS_ATUAL` e `GRAFICOS_MEDIA` em `server/static/script.js`.
 
 ## Outros computadores (host)

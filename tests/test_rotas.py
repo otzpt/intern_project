@@ -78,8 +78,28 @@ class TestRotas(unittest.TestCase):
         self.assertEqual(self.client.get("/medias?passo=7").status_code, 422)
         self.assertEqual(self.client.get("/medias?passo=0").status_code, 422)
 
+    def test_resumo_sem_leituras_da_404(self):
+        self.assertEqual(self.client.get("/resumo").status_code, 404)
+
     def test_estatisticas_sem_leituras_da_404(self):
         self.assertEqual(self.client.get("/estatisticas").status_code, 404)
+
+    def test_estatisticas_diz_o_estado(self):
+        db.guardar(30.0, 50.0)
+        db.guardar(32.0, 50.0)
+        r = self.client.get("/estatisticas")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"temperatura": 31.0, "humidade": 50.0, "estado": "quente"})
+
+    def test_analise_sem_leituras(self):
+        r = self.client.get("/analise")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"leituras": 0, "sensor": "sem dados"})
+
+    def test_analise_sensor_preso(self):
+        for _ in range(5):
+            db.guardar(22.0, 60.0)
+        self.assertEqual(self.client.get("/analise").json(), {"leituras": 5, "sensor": "preso"})
 
     def test_rota_que_nao_existe_da_404(self):
         self.assertEqual(self.client.get("/nada").status_code, 404)

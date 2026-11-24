@@ -16,6 +16,7 @@
                 <a href="#ao_vivo">Ao vivo</a>
                 <a href="#estatisticas">Estatisticas</a>
                 <a href="#dia">Dia</a>
+                <a href="#analise">Analise</a>
                 <a href="#sistema">Sistema</a>
             </nav>
             <button type="button" id="darkmode" aria-label="Alternar modo escuro" title="Modo escuro">
@@ -163,6 +164,34 @@
                     </div>
                 </div>
                 <p class="nota">Graficos: media de 15 em 15 min.</p>
+            </section>
+
+            <section id="analise">
+                <h2>Analise</h2>
+                <p id="analise_nota" class="nota">A espera da analise...</p>
+                <div class="painel">
+                    <table>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Ambiente (media de 15 min)</th>
+                            <td id="a_ambiente">--</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Temperatura</th>
+                            <td id="a_temperatura">--</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Humidade</th>
+                            <td id="a_humidade">--</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sensor (ultimas 60 leituras)</th>
+                            <td id="a_sensor">--</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="nota">Ambiente: perigo, quente, frio, humido, seco ou normal. Sensor: normal, ruido, pico, deriva ou preso; "sem dados" ate haver 60 leituras.</p>
             </section>
 
             <section id="sistema">
