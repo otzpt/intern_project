@@ -458,3 +458,8 @@ footer {
         transition: none !important;
     }
 }
+
+/* sensores simulados: cor neutra, as cores ficam para temperatura e humidade */
+.gases {
+    --cor-serie: var(--cor-texto);
+}

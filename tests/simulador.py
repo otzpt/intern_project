@@ -10,6 +10,37 @@ def ler_modo():
     print(modo)
     return modo
 
+# simula sensors que ainda n existem fisicamente
+# Co2 && gas
+# valores base de memoria, nao medidos: co2 em ppm, gas como leitura analogica (0 a 1023)
+CO2_BASE = 600.0
+GAS_BASE = 150.0
+PERIODO_PICO_CO2 = 10
+PERIODO_PICO_GAS = 15
+
+def co2(dioxido_de_carbono, n):
+    # gerar um variaçao
+    dif_co2 = random.gauss(0, 5)
+
+    if (n % PERIODO_PICO_CO2) == 0 and n != 0:
+        dioxido_de_carbono += random.randint(50, 200) # alguem expira no sensor ou algo do genero
+    else:
+        dioxido_de_carbono += dif_co2
+
+    return dioxido_de_carbono
+
+def gas(leitura_gas, n):
+    dif_gas = random.gauss(0, 2)
+
+    if (n % PERIODO_PICO_GAS) == 0 and n != 0:
+        leitura_gas += random.randint(150, 300) # fuga de gas
+    else:
+        leitura_gas += dif_gas
+
+    return leitura_gas
+
+# aqui acaba essa parte
+
 def preso(temp, hum, n):
     return temp, hum
 
@@ -89,7 +120,9 @@ if __name__ == "__main__":
         if erro:
             os.write(master, "Erro a ler o DHT\r\n".encode())
         else:
-            os.write(master, f"{temp:.1f},{humidade:.1f}\r\n".encode()) # simular valores
+            ppm = co2(CO2_BASE, n)
+            leitura_gas = gas(GAS_BASE, n)
+            os.write(master, f"{temp:.1f},{humidade:.1f},{ppm:.0f},{leitura_gas:.0f}\r\n".encode()) # simular valores
 
         n += 1
         time.sleep(5)

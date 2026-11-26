@@ -12,6 +12,7 @@ paths = [
     ("/historico", 200),
     ("/medias", 200),
     ("/analise", 200),
+    ("/gases", 200),
     ("/medias?passo=7", 422),
     ("/medias?passo=0", 422),
     ("/nada", 404),

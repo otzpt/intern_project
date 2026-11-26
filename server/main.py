@@ -57,11 +57,14 @@ def ler_em_fundo():
                         continue
                     # um erro por tipo de problema; o ultimo estado fica em `ultima`
                     try:
-                        t, h = parse_linha(line)
-                        ultima = {"temperatura": t, "humidade": h}
+                        t, h, *gases = parse_linha(line)
+                        leitura = {"temperatura": t, "humidade": h}
+                        if gases:
+                            leitura["co2"], leitura["gas"] = gases
+                        ultima = leitura
 
                         try:
-                            db.guardar(t, h)
+                            db.guardar(t, h, *gases)
                             # a cada 720 leituras (cerca de 1 h) limpa o que e antigo
                             guardadas += 1
 
@@ -139,8 +142,8 @@ def estatisticas():
 # como o sensor se comporta nas ultimas leituras (normal, ruido, pico, deriva, preso ou sem dados)
 @app.get("/analise")
 def analisar():
-    # ultimas() vem da mais nova para a mais antiga e com a hora; analise() quer o contrario e so os valores
-    leituras = [(t, h) for _, t, h in reversed(db.ultimas(JANELA))]
+    # ultimas() ja vem da mais antiga para a mais nova; analise() so quer os valores
+    leituras = [(t, h) for _, t, h in db.ultimas(JANELA)]
     return {"leituras": len(leituras), "sensor": analise(leituras)}
 
 
@@ -168,6 +171,12 @@ def historico(n: int = Query(60, ge=1, le=1000)):
         {"hora": hora, "temperatura": t, "humidade": h}
         for hora, t, h in db.ultimas(n)
     ]
+
+
+# CO2 e gas das ultimas leituras (lista vazia se a placa nao tiver estes sensores)
+@app.get("/gases")
+def gases(n: int = Query(60, ge=1, le=1000)):
+    return [{"hora": hora, "co2": c, "gas": g} for hora, c, g in db.ultimos_gases(n)]
 
 
 # medias em blocos de `passo` minutos

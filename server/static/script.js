@@ -18,6 +18,7 @@ function mostrarEstado(texto, ok) {
   estadoLateral.className = estado.className;
 
   if (ok) return;
+  for (const nome of ["co2", "gas"]) document.getElementById(`v_${nome}`).textContent = "--";
   for (const c of Object.values(CAMPOS)) {
     c.valor.textContent = "--";
     c.delta.textContent = "";
@@ -45,6 +46,8 @@ async function atualizar() {
     }
 
     mostrarEstado(`A receber leituras, atualizado as ${new Date().toLocaleTimeString("pt-PT")}`, true);
+    // so vem com o simulador: sem sensor o campo nao existe
+    for (const nome of ["co2", "gas"]) document.getElementById(`v_${nome}`).textContent = d[nome]?.toFixed(0) ?? "--";
     for (const [nome, c] of Object.entries(CAMPOS)) {
       c.valor.textContent = d[nome].toFixed(1);
       c.delta.textContent = m.ok ? textoDelta(d[nome], v[nome], c.unidade) : "sem media nos ultimos 15 min";
@@ -242,7 +245,14 @@ const GRAFICOS_MEDIA = [
   ["grafico_media_humidade", "humidade", " %", 5],
 ];
 
+const GRAFICOS_GASES = [
+  ["grafico_co2", "co2", " ppm", 100],
+  ["grafico_gas", "gas", "", 50],
+];
+
 // o Arduino envia de 5 em 5 s
+carregar("/gases?n=60", "hora", GRAFICOS_GASES);
+setInterval(() => carregar("/gases?n=60", "hora", GRAFICOS_GASES), 5000);
 carregar("/historico?n=60", "hora", GRAFICOS_ATUAL);
 setInterval(() => carregar("/historico?n=60", "hora", GRAFICOS_ATUAL), 5000);
 

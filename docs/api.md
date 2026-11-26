@@ -54,6 +54,16 @@ Como o sensor se comporta, sobre as últimas 60 leituras (`server/analise.py`, `
 
 `sensor` é `preso` (5 leituras iguais), `pico`, `deriva`, `ruido`, `normal`, ou `sem dados` (menos de 60 leituras, exceto `preso`, que se decide com 5). Os limites foram medidos com `tests/simulador.py`, não com o DHT22 real. Responde sempre `200`.
 
+### `GET /gases?n=60`
+
+CO2 e gás das leituras dos últimos 15 minutos, no máximo `n` (1 a 1000), da mais antiga para a mais nova.
+
+```json
+[{"hora": "2026-11-26 12:54:13", "co2": 612.0, "gas": 150.0}]
+```
+
+Só há valores com `tests/simulador.py`: não existem sensores físicos. A linha série tem então 4 campos (`temperatura,humidade,co2,gas`) em vez de 2, e `/` inclui `co2` e `gas`. CO2 em ppm, gás como leitura analógica (0 a 1023), valores simulados e não medidos. Devolve `[]` sem estes dados.
+
 ### `GET /resumo?minutos=60`
 
 Mínimo, média e máximo das leituras guardadas. `minutos` é um inteiro de 1 a 10080 (por defeito 60): a janela termina agora. Em alternativa, `de` e `ate` escolhem um período fixo, como datas ISO 8601 (`2026-11-09T00:00:00Z`, sem fuso conta como UTC). `de` está incluído, `ate` está excluído, e `minutos` é ignorado quando `de` é dado. Qualquer valor inválido devolve `422`.

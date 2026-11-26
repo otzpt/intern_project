@@ -58,8 +58,20 @@
                         <svg id="grafico_humidade" class="grafico humidade" viewBox="0 0 600 200"
                              role="img" aria-label="Humidade, ultimas 60 leituras"></svg>
                     </div>
+                    <div class="leitura gases">
+                        <span class="nome">CO2 (simulado)</span>
+                        <span class="valor"><span id="v_co2">--</span><span class="un">ppm</span></span>
+                        <svg id="grafico_co2" class="grafico gases" viewBox="0 0 600 200"
+                             role="img" aria-label="CO2, ultimas 60 leituras"></svg>
+                    </div>
+                    <div class="leitura gases">
+                        <span class="nome">Gas (simulado)</span>
+                        <span class="valor"><span id="v_gas">--</span><span class="un">/1023</span></span>
+                        <svg id="grafico_gas" class="grafico gases" viewBox="0 0 600 200"
+                             role="img" aria-label="Gas, ultimas 60 leituras"></svg>
+                    </div>
                 </div>
-                <p class="nota">Graficos: as ultimas 60 leituras, uma a cada 5 s.</p>
+                <p class="nota">Graficos: as ultimas 60 leituras, uma a cada 5 s. CO2 e gas so aparecem com o simulador, nao ha sensores fisicos.</p>
             </section>
 
             <section id="estatisticas">

@@ -1,6 +1,8 @@
 import os
+import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 
 from fastapi.testclient import TestClient
 
@@ -100,6 +102,32 @@ class TestRotas(unittest.TestCase):
         for _ in range(5):
             db.guardar(22.0, 60.0)
         self.assertEqual(self.client.get("/analise").json(), {"leituras": 5, "sensor": "preso"})
+
+    def test_analise_olha_para_as_leituras_mais_recentes(self):
+        for i in range(55):
+            db.guardar(22.0 + i % 2 / 10, 60.0)
+        for _ in range(5):
+            db.guardar(25.0, 55.0)
+        self.assertEqual(self.client.get("/analise").json()["sensor"], "preso")
+
+    def test_gases_so_traz_leituras_com_sensor(self):
+        db.guardar(22.0, 60.0)
+        db.guardar(22.0, 60.0, 612.0, 150.0)
+        dados = self.client.get("/gases").json()
+        self.assertEqual([(d["co2"], d["gas"]) for d in dados], [(612.0, 150.0)])
+
+    def test_base_de_dados_antiga_ganha_as_colunas(self):
+        with closing(sqlite3.connect(db.DB)) as con:
+            con.executescript(
+                "DROP TABLE reads; CREATE TABLE reads (id INTEGER PRIMARY KEY, temperatura REAL NOT NULL, "
+                "humidade REAL NOT NULL, hora TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);"
+                "INSERT INTO reads (temperatura, humidade) VALUES (20, 50);"
+            )
+        db.init_db()
+        db.init_db()  # correr outra vez nao pode falhar
+        db.guardar(21.0, 51.0, 600.0, 150.0)
+        self.assertEqual(len(db.ultimas(10)), 2)
+        self.assertEqual(len(db.ultimos_gases()), 1)
 
     def test_rota_que_nao_existe_da_404(self):
         self.assertEqual(self.client.get("/nada").status_code, 404)

@@ -14,19 +14,27 @@ def init_db():
                 id INTEGER PRIMARY KEY,
                 temperatura REAL NOT NULL,
                 humidade REAL NOT NULL,
+                -- NULL quando a placa nao tem estes sensores
+                co2 REAL,
+                gas REAL,
                 -- hora em UTC, preenchida pelo SQLite
                 hora TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
             """
         )
+        # uma base de dados criada antes do CO2 e do gas ganha as colunas aqui
+        colunas = {linha[1] for linha in con.execute("PRAGMA table_info(reads)")}
+        for coluna in ("co2", "gas"):
+            if coluna not in colunas:
+                con.execute(f"ALTER TABLE reads ADD COLUMN {coluna} REAL")
         con.commit()
 
 # guarda uma leitura valida
-def guardar(temperatura, humidade):
+def guardar(temperatura, humidade, co2=None, gas=None):
     with closing(sqlite3.connect(DB)) as con:
         con.execute(
-            "INSERT INTO reads (temperatura, humidade) VALUES (?,?)",
-            (temperatura, humidade),
+            "INSERT INTO reads (temperatura, humidade, co2, gas) VALUES (?,?,?,?)",
+            (temperatura, humidade, co2, gas),
         )
         con.commit()
 
@@ -45,6 +53,16 @@ def ultimas(n=60):
         linhas = con.execute(
             "SELECT hora, temperatura, humidade FROM reads ORDER BY id DESC LIMIT ?",
         (n,),
+        ).fetchall()
+    return linhas[::-1]
+
+# CO2 e gas dos ultimos `minutos`, no maximo `n`, do mais antigo para o mais novo
+def ultimos_gases(n=60, minutos=15):
+    with closing(sqlite3.connect(DB)) as con:
+        linhas = con.execute(
+            "SELECT hora, co2, gas FROM reads "
+            "WHERE co2 IS NOT NULL AND hora >= datetime('now', ?) ORDER BY id DESC LIMIT ?",
+            (f"-{minutos} minutes", n),
         ).fetchall()
     return linhas[::-1]
 
