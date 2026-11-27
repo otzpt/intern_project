@@ -83,8 +83,8 @@ def ruido(temp, hum, n):
 
 def normal(temp, hum, n):
     # valores aleatorios para ser um teste simulado mais autentico
-    dif_temp = random.gauss(0, 0.2)
-    dif_hum = random.gauss(0, 0.5)
+    dif_temp = random.gauss(0, 0.1)
+    dif_hum = random.gauss(0, 0.2)
 
     temp += dif_temp
     hum += dif_hum
