@@ -113,8 +113,9 @@ body {
     outline-offset: 2px;
 }
 
-/* botao do tema: so o icone do modo para onde vai mudar */
-#darkmode {
+/* botoes do idioma (texto) e do tema (so o icone do modo para onde vai mudar) */
+#darkmode,
+#idioma {
     display: grid;
     place-items: center;
     width: 44px;
@@ -204,7 +205,7 @@ h2 {
 /* cada medida e um instrumento: o numero grande, a diferenca para a media e o grafico */
 .leituras {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 24px;
 }
 
@@ -353,6 +354,7 @@ table {
 th,
 td {
     padding: 16px 0;
+    overflow-wrap: anywhere;
     border-bottom: 1px solid var(--cor-borda-navbar);
 }
 
@@ -422,7 +424,9 @@ footer {
         grid-template-rows: auto 1fr;
     }
 
+    /* a barra deixa de ficar presa ao topo: ocupava metade do ecra */
     #sidebar {
+        position: static;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
@@ -446,6 +450,25 @@ footer {
 
     main {
         padding: 0 16px;
+    }
+
+    /* alvos de toque com pelo menos 44 px */
+    #sidebar a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        box-sizing: border-box;
+        padding: 8px 12px;
+    }
+
+    .periodos button,
+    .periodos input {
+        min-height: 44px;
+        box-sizing: border-box;
+    }
+
+    .painel {
+        padding: 4px 16px;
     }
 
     .leitura {

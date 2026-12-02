@@ -1,3 +1,100 @@
+// --- Idioma ---
+// Os textos fixos da pagina levam data-i="chave" (data-i-aria e data-i-title para aria-label e title).
+// Os textos escritos pelo script usam t("chave", valores). O que vem do servidor (mensagens de erro, estado do Arduino) fica em portugues.
+const TEXTOS = {
+  pt: {
+    nav_vivo: "Ao vivo", nav_estat: "Estatisticas", nav_dia: "Dia", nav_analise: "Analise", nav_sistema: "Sistema",
+    ligar: "A ligar...", espera_leitura: "A espera da primeira leitura...",
+    temperatura: "Temperatura", humidade: "Humidade", co2_sim: "CO2 (simulado)", gas_sim: "Gas (simulado)",
+    minimo: "Minimo", media: "Media", maximo: "Maximo",
+    nota_vivo: "Graficos: as ultimas 60 leituras, uma a cada 5 s. CO2 e gas so aparecem com o simulador, nao ha sensores fisicos.",
+    espera_stats: "A espera das estatisticas...", espera_dia: "A espera do dia...", espera_analise: "A espera da analise...",
+    espera_sistema: "A espera do estado do servidor...",
+    nota_15: "Media por minuto, ultimos 15 min.", nota_60: "Media por minuto, ultima hora.",
+    nota_360: "Media de 5 em 5 min, ultimas 6 h.", nota_1440: "Media de 15 em 15 min, ultimas 24 h.",
+    nota_10080: "Media de hora a hora, ultimos 7 dias.",
+    per_15: "nos ultimos 15 min", per_60: "nos ultimos 60 min", per_360: "nas ultimas 6 h", per_1440: "nas ultimas 24 h", per_10080: "nos ultimos 7 dias",
+    p_7d: "7 dias", dia_anterior: "Dia anterior", dia_seguinte: "Dia seguinte", nota_dia: "Graficos: media de 15 em 15 min.",
+    a_ambiente: "Ambiente (media de 15 min)", a_sensor: "Sensor (ultimas 60 leituras)",
+    nota_analise: 'Ambiente: perigo, quente, frio, humido, seco ou normal. Sensor: normal, ruido, pico, deriva ou preso; "sem dados" ate haver 60 leituras.',
+    s_leituras: "Leituras guardadas", s_primeira: "Primeira leitura", s_ultima: "Ultima leitura",
+    s_retencao: "Retencao", s_porta: "Porta serie", s_arduino: "Arduino",
+    rodape: "DHT22 num Arduino, dados guardados durante 7 dias.",
+    aria_seccoes: "Seccoes", aria_escuro: "Alternar modo escuro", titulo_escuro: "Modo escuro", aria_idioma: "Mudar idioma",
+    aria_periodo: "Periodo", aria_dia: "Dia (ultimos 7 dias)",
+    aria_g_temp: "Temperatura, ultimas 60 leituras", aria_g_hum: "Humidade, ultimas 60 leituras",
+    aria_g_co2: "CO2, ultimas 60 leituras", aria_g_gas: "Gas, ultimas 60 leituras",
+    aria_m_temp: "Media de temperatura", aria_m_hum: "Media de humidade",
+    // escritos pelo script
+    a_receber_curto: "A receber leituras", sem_leituras_curto: "Sem leituras",
+    a_receber: "A receber leituras, atualizado as {hora}",
+    igual_media: "igual a media dos ultimos 15 min", face_media: "{sinal}{valor} {un} face a media dos ultimos 15 min",
+    sem_media: "sem media nos ultimos 15 min", ultima_hora: "ultima hora: {min} a {max} {un}",
+    sem_ligacao: "Sem ligacao ao servidor", n_leituras: "{n} leituras {texto}", neste_dia: "neste dia",
+    estado_http: "O servidor respondeu {status} ao pedido de estado", dias: "{n} dias", atualizado: "Atualizado as {hora}",
+    servidor_antigo: "O servidor e uma versao antiga: reinicia-o", leituras_n: "{sensor} ({n} leituras)",
+    // valores devolvidos pelo servidor
+    "v_perigo": "perigo", "v_quente": "quente", "v_frio": "frio", "v_humido": "humido", "v_seco": "seco", "v_normal": "normal",
+    "v_ruido": "ruido", "v_pico": "pico", "v_deriva": "deriva", "v_preso": "preso", "v_sem dados": "sem dados",
+  },
+  en: {
+    nav_vivo: "Live", nav_estat: "Statistics", nav_dia: "Day", nav_analise: "Analysis", nav_sistema: "System",
+    ligar: "Connecting...", espera_leitura: "Waiting for the first reading...",
+    temperatura: "Temperature", humidade: "Humidity", co2_sim: "CO2 (simulated)", gas_sim: "Gas (simulated)",
+    minimo: "Minimum", media: "Average", maximo: "Maximum",
+    nota_vivo: "Charts: the last 60 readings, one every 5 s. CO2 and gas only appear with the simulator, there are no physical sensors.",
+    espera_stats: "Waiting for statistics...", espera_dia: "Waiting for the day...", espera_analise: "Waiting for the analysis...",
+    espera_sistema: "Waiting for the server status...",
+    nota_15: "Average per minute, last 15 min.", nota_60: "Average per minute, last hour.",
+    nota_360: "Average every 5 min, last 6 h.", nota_1440: "Average every 15 min, last 24 h.",
+    nota_10080: "Hourly average, last 7 days.",
+    per_15: "in the last 15 min", per_60: "in the last 60 min", per_360: "in the last 6 h", per_1440: "in the last 24 h", per_10080: "in the last 7 days",
+    p_7d: "7 days", dia_anterior: "Previous day", dia_seguinte: "Next day", nota_dia: "Charts: average every 15 min.",
+    a_ambiente: "Environment (15 min average)", a_sensor: "Sensor (last 60 readings)",
+    nota_analise: 'Environment: danger, hot, cold, humid, dry or normal. Sensor: normal, noise, spike, drift or stuck; "no data" until there are 60 readings.',
+    s_leituras: "Stored readings", s_primeira: "First reading", s_ultima: "Last reading",
+    s_retencao: "Retention", s_porta: "Serial port", s_arduino: "Arduino",
+    rodape: "DHT22 on an Arduino, data kept for 7 days.",
+    aria_seccoes: "Sections", aria_escuro: "Toggle dark mode", titulo_escuro: "Dark mode", aria_idioma: "Change language",
+    aria_periodo: "Period", aria_dia: "Day (last 7 days)",
+    aria_g_temp: "Temperature, last 60 readings", aria_g_hum: "Humidity, last 60 readings",
+    aria_g_co2: "CO2, last 60 readings", aria_g_gas: "Gas, last 60 readings",
+    aria_m_temp: "Average temperature", aria_m_hum: "Average humidity",
+    a_receber_curto: "Receiving readings", sem_leituras_curto: "No readings",
+    a_receber: "Receiving readings, updated at {hora}",
+    igual_media: "same as the last 15 min average", face_media: "{sinal}{valor} {un} vs the last 15 min average",
+    sem_media: "no average in the last 15 min", ultima_hora: "last hour: {min} to {max} {un}",
+    sem_ligacao: "No connection to the server", n_leituras: "{n} readings {texto}", neste_dia: "on this day",
+    estado_http: "The server answered {status} to the status request", dias: "{n} days", atualizado: "Updated at {hora}",
+    servidor_antigo: "The server is an old version: restart it", leituras_n: "{sensor} ({n} readings)",
+    "v_perigo": "danger", "v_quente": "hot", "v_frio": "cold", "v_humido": "humid", "v_seco": "dry", "v_normal": "normal",
+    "v_ruido": "noise", "v_pico": "spike", "v_deriva": "drift", "v_preso": "stuck", "v_sem dados": "no data",
+  },
+};
+const LOCAL = { pt: "pt-PT", en: "en-GB" };
+// escolha guardada; senao o idioma do browser (en -> ingles); senao portugues
+const guardado = localStorage.getItem("idioma");
+let idioma = guardado in TEXTOS ? guardado : navigator.language.startsWith("en") ? "en" : "pt";
+
+// {nome} no texto e substituido pelo valor; chave desconhecida mostra a propria chave
+function t(chave, valores = {}) {
+  const texto = TEXTOS[idioma][chave] ?? chave;
+  return texto.replace(/\{(\w+)\}/g, (_, nome) => valores[nome]);
+}
+
+// valor devolvido pelo servidor (ex.: "pico"); se nao estiver na tabela mostra-se como veio
+const valorServidor = v => TEXTOS[idioma]["v_" + v] ?? v;
+
+function traduzirPagina() {
+  document.documentElement.lang = idioma;
+  for (const e of document.querySelectorAll("[data-i]")) e.textContent = t(e.dataset.i);
+  for (const e of document.querySelectorAll("[data-i-aria]")) e.setAttribute("aria-label", t(e.dataset.iAria));
+  for (const e of document.querySelectorAll("[data-i-title]")) e.title = t(e.dataset.iTitle);
+  // o botao mostra o idioma para onde vai mudar
+  document.getElementById("idioma").textContent = idioma === "pt" ? "EN" : "PT";
+}
+
+traduzirPagina();
 
 // --- Agora: valores atuais ---
 const estado = document.getElementById("estado");
@@ -14,7 +111,7 @@ function mostrarEstado(texto, ok) {
   estado.textContent = texto;
   estado.className = ok ? "estado ok" : "estado erro";
   // a barra lateral mostra o mesmo estado, em curto, seja qual for a seccao aberta
-  estadoLateral.textContent = ok ? "A receber leituras" : "Sem leituras";
+  estadoLateral.textContent = ok ? t("a_receber_curto") : t("sem_leituras_curto");
   estadoLateral.className = estado.className;
 
   if (ok) return;
@@ -29,8 +126,8 @@ function mostrarEstado(texto, ok) {
 // diferenca entre o valor atual e a media, em texto
 function textoDelta(atual, media, unidade) {
   const d = atual - media;
-  if (Math.abs(d) < 0.05) return "igual a media dos ultimos 15 min";
-  return `${d > 0 ? "+" : "-"}${Math.abs(d).toFixed(1)} ${unidade} face a media dos ultimos 15 min`;
+  if (Math.abs(d) < 0.05) return t("igual_media");
+  return t("face_media", { sinal: d > 0 ? "+" : "-", valor: Math.abs(d).toFixed(1), un: unidade });
 }
 
 // vai buscar a ultima leitura e a media e escreve-as na pagina
@@ -45,15 +142,15 @@ async function atualizar() {
       return;
     }
 
-    mostrarEstado(`A receber leituras, atualizado as ${new Date().toLocaleTimeString("pt-PT")}`, true);
+    mostrarEstado(t("a_receber", { hora: new Date().toLocaleTimeString(LOCAL[idioma]) }), true);
     // so vem com o simulador: sem sensor o campo nao existe
     for (const nome of ["co2", "gas"]) document.getElementById(`v_${nome}`).textContent = d[nome]?.toFixed(0) ?? "--";
     for (const [nome, c] of Object.entries(CAMPOS)) {
       c.valor.textContent = d[nome].toFixed(1);
-      c.delta.textContent = m.ok ? textoDelta(d[nome], v[nome], c.unidade) : "sem media nos ultimos 15 min";
+      c.delta.textContent = m.ok ? textoDelta(d[nome], v[nome], c.unidade) : t("sem_media");
     }
   } catch (e) {
-    mostrarEstado("Sem ligacao ao servidor", false);
+    mostrarEstado(t("sem_ligacao"), false);
   }
 }
 
@@ -69,7 +166,7 @@ async function atualizarUltimaHora() {
 
     const d = await r.json();
     for (const [nome, c] of Object.entries(CAMPOS)) {
-      c.intervalo.textContent = `ultima hora: ${d[nome].min.toFixed(1)} a ${d[nome].max.toFixed(1)} ${c.unidade}`;
+      c.intervalo.textContent = t("ultima_hora", { min: d[nome].min.toFixed(1), max: d[nome].max.toFixed(1), un: c.unidade });
     }
   } catch (e) {
     // atualizar() ja avisa que o servidor nao responde
@@ -158,7 +255,7 @@ function criar(tag, atributos, texto) {
 // "2026-11-06 12:54" (UTC) -> "12:54" na hora local
 function horaLocal(hora) {
   const d = new Date(hora.replace(" ", "T") + "Z");
-  return d.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleTimeString(LOCAL[idioma], { hour: "2-digit", minute: "2-digit" });
 }
 
 // desenha uma linha com eixos num svg; valores e horas tem o mesmo tamanho
@@ -279,10 +376,15 @@ const GRAFICOS_DIA = [
 
 // um so seletor de periodo: a tabela usa `minutos` e os graficos de media usam n (blocos) e passo (minutos de cada bloco)
 const botaoPeriodo = grupo("#estatisticas .periodos", () => {
-  document.getElementById("media_nota").textContent = botaoPeriodo().dataset.nota;
+  notaMedia();
   carregarPeriodo();
   carregarMedias();
 });
+
+// texto por baixo dos graficos de media: depende do periodo escolhido
+function notaMedia() {
+  document.getElementById("media_nota").textContent = t("nota_" + botaoPeriodo().dataset.minutos);
+}
 
 function carregarMedias() {
   const { n, passo } = botaoPeriodo().dataset;
@@ -307,7 +409,7 @@ async function preencherEstatisticas(url, prefixo, nota, texto) {
       return;
     }
 
-    nota.textContent = `${d.leituras} leituras ${texto}`;
+    nota.textContent = t("n_leituras", { n: d.leituras, texto });
     for (const [n, c] of celulas) document.getElementById(`${prefixo}_${n}_${c}`).textContent = d[n][c].toFixed(1);
   } catch (e) {
     // mesma politica dos graficos: o ultimo valor fica, atualizar() ja avisa que o servidor nao responde
@@ -316,7 +418,7 @@ async function preencherEstatisticas(url, prefixo, nota, texto) {
 
 function carregarPeriodo() {
   const b = botaoPeriodo();
-  preencherEstatisticas(`/resumo?minutos=${b.dataset.minutos}`, "periodo", document.getElementById("stats_n"), `nos ultimos ${b.textContent}`);
+  preencherEstatisticas(`/resumo?minutos=${b.dataset.minutos}`, "periodo", document.getElementById("stats_n"), t("per_" + b.dataset.minutos));
 }
 
 carregarPeriodo();
@@ -346,7 +448,7 @@ function carregarDia() {
   if (!diaData.value) return;
 
   const limites = limitesDia(diaData.value);
-  preencherEstatisticas(`/resumo?${limites}`, "dia", document.getElementById("dia_n"), "neste dia");
+  preencherEstatisticas(`/resumo?${limites}`, "dia", document.getElementById("dia_n"), t("neste_dia"));
   carregar(`/medias?n=96&passo=15&${limites}`, "minuto", GRAFICOS_DIA);
 }
 
@@ -372,7 +474,7 @@ setInterval(carregarDia, 60000);
 // --- Sistema: o que o servidor guarda e o estado do Arduino ---
 // "2026-11-06 12:54:07" (UTC) -> data e hora local
 function dataHoraLocal(hora) {
-  return new Date(hora.replace(" ", "T") + "Z").toLocaleString("pt-PT");
+  return new Date(hora.replace(" ", "T") + "Z").toLocaleString(LOCAL[idioma]);
 }
 
 async function carregarSistema() {
@@ -380,7 +482,7 @@ async function carregarSistema() {
   try {
     const r = await fetch("/estado");
     if (!r.ok) {
-      nota.textContent = `O servidor respondeu ${r.status} ao pedido de estado`;
+      nota.textContent = t("estado_http", { status: r.status });
       return;
     }
     const d = await r.json();
@@ -388,12 +490,12 @@ async function carregarSistema() {
     document.getElementById("s_leituras").textContent = d.leituras;
     document.getElementById("s_primeira").textContent = d.primeira ? dataHoraLocal(d.primeira) : "--";
     document.getElementById("s_ultima").textContent = d.ultima_leitura ? dataHoraLocal(d.ultima_leitura) : "--";
-    document.getElementById("s_retencao").textContent = `${d.retencao_dias} dias`;
+    document.getElementById("s_retencao").textContent = t("dias", { n: d.retencao_dias });
     document.getElementById("s_porta").textContent = d.porta;
     document.getElementById("s_arduino").textContent = d.arduino;
-    nota.textContent = `Atualizado as ${new Date().toLocaleTimeString("pt-PT")}`;
+    nota.textContent = t("atualizado", { hora: new Date().toLocaleTimeString(LOCAL[idioma]) });
   } catch (e) {
-    nota.textContent = "Sem ligacao ao servidor";
+    nota.textContent = t("sem_ligacao");
   }
 }
 
@@ -409,26 +511,47 @@ async function carregarAnalise() {
     ambiente = await e.json();
     sensor = await a.json();
   } catch (err) {
-    nota.textContent = "Sem ligacao ao servidor";
+    nota.textContent = t("sem_ligacao");
     return;
   }
 
   // so aqui o servidor respondeu; se faltar o campo "estado" e um servidor antigo, sem reiniciar
   if (e.ok && !ambiente.estado) {
-    nota.textContent = "O servidor e uma versao antiga: reinicia-o";
+    nota.textContent = t("servidor_antigo");
     return;
   }
 
   if (e.ok) {
-    document.getElementById("a_ambiente").textContent = ambiente.estado;
+    document.getElementById("a_ambiente").textContent = valorServidor(ambiente.estado);
     document.getElementById("a_temperatura").textContent = `${ambiente.temperatura.toFixed(1)} °C`;
     document.getElementById("a_humidade").textContent = `${ambiente.humidade.toFixed(1)} %`;
   } else {
     for (const id of ["a_ambiente", "a_temperatura", "a_humidade"]) document.getElementById(id).textContent = "--";
   }
-  document.getElementById("a_sensor").textContent = a.ok ? `${sensor.sensor} (${sensor.leituras} leituras)` : "--";
-  nota.textContent = e.ok ? `Atualizado as ${new Date().toLocaleTimeString("pt-PT")}` : ambiente.detail;
+  document.getElementById("a_sensor").textContent = a.ok ? t("leituras_n", { sensor: valorServidor(sensor.sensor), n: sensor.leituras }) : "--";
+  nota.textContent = e.ok ? t("atualizado", { hora: new Date().toLocaleTimeString(LOCAL[idioma]) }) : ambiente.detail;
 }
 
 carregarAnalise();
 setInterval(carregarAnalise, 5000);
+
+// --- Idioma: o botao troca e recarrega os textos que o script escreve ---
+function mudarIdioma() {
+  idioma = idioma === "pt" ? "en" : "pt";
+  localStorage.setItem("idioma", idioma);
+  traduzirPagina();
+  notaMedia();
+  atualizar();
+  atualizarUltimaHora();
+  carregarPeriodo();
+  carregarDia();
+  carregarSistema();
+  carregarAnalise();
+  // as horas dos graficos mudam de formato
+  carregar("/historico?n=60", "hora", GRAFICOS_ATUAL);
+  carregar("/gases?n=60", "hora", GRAFICOS_GASES);
+  carregarMedias();
+}
+
+document.getElementById("idioma").addEventListener("click", mudarIdioma);
+notaMedia();

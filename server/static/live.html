@@ -10,16 +10,17 @@
         <aside id="sidebar">
             <div class="marca">
                 <p class="titulo">Sensor</p>
-                <p id="estado_lateral" class="estado">A ligar...</p>
+                <p id="estado_lateral" class="estado" data-i="ligar">A ligar...</p>
             </div>
-            <nav aria-label="Seccoes">
-                <a href="#ao_vivo">Ao vivo</a>
-                <a href="#estatisticas">Estatisticas</a>
-                <a href="#dia">Dia</a>
-                <a href="#analise">Analise</a>
-                <a href="#sistema">Sistema</a>
+            <nav aria-label="Seccoes" data-i-aria="aria_seccoes">
+                <a href="#ao_vivo" data-i="nav_vivo">Ao vivo</a>
+                <a href="#estatisticas" data-i="nav_estat">Estatisticas</a>
+                <a href="#dia" data-i="nav_dia">Dia</a>
+                <a href="#analise" data-i="nav_analise">Analise</a>
+                <a href="#sistema" data-i="nav_sistema">Sistema</a>
             </nav>
-            <button type="button" id="darkmode" aria-label="Alternar modo escuro" title="Modo escuro">
+            <button type="button" id="idioma" aria-label="Mudar idioma" data-i-aria="aria_idioma">EN</button>
+            <button type="button" id="darkmode" aria-label="Alternar modo escuro" title="Modo escuro" data-i-aria="aria_escuro" data-i-title="titulo_escuro">
                 <svg class="lua" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
@@ -39,201 +40,201 @@
 
         <main>
             <section id="ao_vivo">
-                <h2>Ao vivo</h2>
-                <p id="estado" class="estado">A espera da primeira leitura...</p>
+                <h2 data-i="nav_vivo">Ao vivo</h2>
+                <p id="estado" class="estado" data-i="espera_leitura">A espera da primeira leitura...</p>
                 <div class="leituras">
                     <div class="leitura temperatura">
-                        <span class="nome">Temperatura</span>
+                        <span class="nome" data-i="temperatura">Temperatura</span>
                         <span class="valor"><span id="v_temperatura">--</span><span class="un">°C</span></span>
                         <span id="d_temperatura" class="delta"></span>
                         <span id="i_temperatura" class="delta"></span>
                         <svg id="grafico_temperatura" class="grafico temperatura" viewBox="0 0 600 200"
-                             role="img" aria-label="Temperatura, ultimas 60 leituras"></svg>
+                             role="img" aria-label="Temperatura, ultimas 60 leituras" data-i-aria="aria_g_temp"></svg>
                     </div>
                     <div class="leitura humidade">
-                        <span class="nome">Humidade</span>
+                        <span class="nome" data-i="humidade">Humidade</span>
                         <span class="valor"><span id="v_humidade">--</span><span class="un">%</span></span>
                         <span id="d_humidade" class="delta"></span>
                         <span id="i_humidade" class="delta"></span>
                         <svg id="grafico_humidade" class="grafico humidade" viewBox="0 0 600 200"
-                             role="img" aria-label="Humidade, ultimas 60 leituras"></svg>
+                             role="img" aria-label="Humidade, ultimas 60 leituras" data-i-aria="aria_g_hum"></svg>
                     </div>
                     <div class="leitura gases">
-                        <span class="nome">CO2 (simulado)</span>
+                        <span class="nome" data-i="co2_sim">CO2 (simulado)</span>
                         <span class="valor"><span id="v_co2">--</span><span class="un">ppm</span></span>
                         <svg id="grafico_co2" class="grafico gases" viewBox="0 0 600 200"
-                             role="img" aria-label="CO2, ultimas 60 leituras"></svg>
+                             role="img" aria-label="CO2, ultimas 60 leituras" data-i-aria="aria_g_co2"></svg>
                     </div>
                     <div class="leitura gases">
-                        <span class="nome">Gas (simulado)</span>
+                        <span class="nome" data-i="gas_sim">Gas (simulado)</span>
                         <span class="valor"><span id="v_gas">--</span><span class="un">/1023</span></span>
                         <svg id="grafico_gas" class="grafico gases" viewBox="0 0 600 200"
-                             role="img" aria-label="Gas, ultimas 60 leituras"></svg>
+                             role="img" aria-label="Gas, ultimas 60 leituras" data-i-aria="aria_g_gas"></svg>
                     </div>
                 </div>
-                <p class="nota">Graficos: as ultimas 60 leituras, uma a cada 5 s. CO2 e gas so aparecem com o simulador, nao ha sensores fisicos.</p>
+                <p class="nota" data-i="nota_vivo">Graficos: as ultimas 60 leituras, uma a cada 5 s. CO2 e gas so aparecem com o simulador, nao ha sensores fisicos.</p>
             </section>
 
             <section id="estatisticas">
-                <h2>Estatisticas</h2>
-                <div class="periodos" role="group" aria-label="Periodo">
-                    <button type="button" data-minutos="15" data-n="15" data-passo="1" data-nota="Media por minuto, ultimos 15 min." aria-pressed="true">15 min</button>
-                    <button type="button" data-minutos="60" data-n="60" data-passo="1" data-nota="Media por minuto, ultima hora." aria-pressed="false">1 h</button>
-                    <button type="button" data-minutos="360" data-n="72" data-passo="5" data-nota="Media de 5 em 5 min, ultimas 6 h." aria-pressed="false">6 h</button>
-                    <button type="button" data-minutos="1440" data-n="96" data-passo="15" data-nota="Media de 15 em 15 min, ultimas 24 h." aria-pressed="false">24 h</button>
-                    <button type="button" data-minutos="10080" data-n="168" data-passo="60" data-nota="Media de hora a hora, ultimos 7 dias." aria-pressed="false">7 dias</button>
+                <h2 data-i="nav_estat">Estatisticas</h2>
+                <div class="periodos" role="group" aria-label="Periodo" data-i-aria="aria_periodo">
+                    <button type="button" data-minutos="15" data-n="15" data-passo="1" aria-pressed="true">15 min</button>
+                    <button type="button" data-minutos="60" data-n="60" data-passo="1" aria-pressed="false">1 h</button>
+                    <button type="button" data-minutos="360" data-n="72" data-passo="5" aria-pressed="false">6 h</button>
+                    <button type="button" data-minutos="1440" data-n="96" data-passo="15" aria-pressed="false">24 h</button>
+                    <button type="button" data-minutos="10080" data-n="168" data-passo="60" aria-pressed="false" data-i="p_7d">7 dias</button>
                 </div>
-                <p id="stats_n" class="nota">A espera das estatisticas...</p>
+                <p id="stats_n" class="nota" data-i="espera_stats">A espera das estatisticas...</p>
                 <div class="leituras">
                     <div class="leitura temperatura">
-                        <span class="nome">Temperatura</span>
+                        <span class="nome" data-i="temperatura">Temperatura</span>
                         <div class="numeros">
                             <div class="numero">
-                                <span class="rotulo-num">Minimo</span>
+                                <span class="rotulo-num" data-i="minimo">Minimo</span>
                                 <span class="num"><span id="periodo_temperatura_min">--</span><span class="un">°C</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Media</span>
+                                <span class="rotulo-num" data-i="media">Media</span>
                                 <span class="num"><span id="periodo_temperatura_media">--</span><span class="un">°C</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Maximo</span>
+                                <span class="rotulo-num" data-i="maximo">Maximo</span>
                                 <span class="num"><span id="periodo_temperatura_max">--</span><span class="un">°C</span></span>
                             </div>
                         </div>
                         <svg id="grafico_media_temperatura" class="grafico temperatura" viewBox="0 0 600 200"
-                             role="img" aria-label="Media de temperatura"></svg>
+                             role="img" aria-label="Media de temperatura" data-i-aria="aria_m_temp"></svg>
                     </div>
                     <div class="leitura humidade">
-                        <span class="nome">Humidade</span>
+                        <span class="nome" data-i="humidade">Humidade</span>
                         <div class="numeros">
                             <div class="numero">
-                                <span class="rotulo-num">Minimo</span>
+                                <span class="rotulo-num" data-i="minimo">Minimo</span>
                                 <span class="num"><span id="periodo_humidade_min">--</span><span class="un">%</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Media</span>
+                                <span class="rotulo-num" data-i="media">Media</span>
                                 <span class="num"><span id="periodo_humidade_media">--</span><span class="un">%</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Maximo</span>
+                                <span class="rotulo-num" data-i="maximo">Maximo</span>
                                 <span class="num"><span id="periodo_humidade_max">--</span><span class="un">%</span></span>
                             </div>
                         </div>
                         <svg id="grafico_media_humidade" class="grafico humidade" viewBox="0 0 600 200"
-                             role="img" aria-label="Media de humidade"></svg>
+                             role="img" aria-label="Media de humidade" data-i-aria="aria_m_hum"></svg>
                     </div>
                 </div>
                 <p id="media_nota" class="nota">Media por minuto, ultimos 15 min.</p>
             </section>
 
             <section id="dia">
-                <h2>Dia</h2>
+                <h2 data-i="nav_dia">Dia</h2>
                 <div class="periodos">
-                    <button type="button" id="dia_anterior">Dia anterior</button>
-                    <input type="date" id="dia_data" aria-label="Dia (ultimos 7 dias)">
-                    <button type="button" id="dia_seguinte">Dia seguinte</button>
+                    <button type="button" id="dia_anterior" data-i="dia_anterior">Dia anterior</button>
+                    <input type="date" id="dia_data" aria-label="Dia (ultimos 7 dias)" data-i-aria="aria_dia">
+                    <button type="button" id="dia_seguinte" data-i="dia_seguinte">Dia seguinte</button>
                 </div>
-                <p id="dia_n" class="nota">A espera do dia...</p>
+                <p id="dia_n" class="nota" data-i="espera_dia">A espera do dia...</p>
                 <div class="leituras">
                     <div class="leitura temperatura">
-                        <span class="nome">Temperatura</span>
+                        <span class="nome" data-i="temperatura">Temperatura</span>
                         <div class="numeros">
                             <div class="numero">
-                                <span class="rotulo-num">Minimo</span>
+                                <span class="rotulo-num" data-i="minimo">Minimo</span>
                                 <span class="num"><span id="dia_temperatura_min">--</span><span class="un">°C</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Media</span>
+                                <span class="rotulo-num" data-i="media">Media</span>
                                 <span class="num"><span id="dia_temperatura_media">--</span><span class="un">°C</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Maximo</span>
+                                <span class="rotulo-num" data-i="maximo">Maximo</span>
                                 <span class="num"><span id="dia_temperatura_max">--</span><span class="un">°C</span></span>
                             </div>
                         </div>
                         <svg id="grafico_dia_temperatura" class="grafico temperatura" viewBox="0 0 600 200"
-                             role="img" aria-label="Media de temperatura"></svg>
+                             role="img" aria-label="Media de temperatura" data-i-aria="aria_m_temp"></svg>
                     </div>
                     <div class="leitura humidade">
-                        <span class="nome">Humidade</span>
+                        <span class="nome" data-i="humidade">Humidade</span>
                         <div class="numeros">
                             <div class="numero">
-                                <span class="rotulo-num">Minimo</span>
+                                <span class="rotulo-num" data-i="minimo">Minimo</span>
                                 <span class="num"><span id="dia_humidade_min">--</span><span class="un">%</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Media</span>
+                                <span class="rotulo-num" data-i="media">Media</span>
                                 <span class="num"><span id="dia_humidade_media">--</span><span class="un">%</span></span>
                             </div>
                             <div class="numero">
-                                <span class="rotulo-num">Maximo</span>
+                                <span class="rotulo-num" data-i="maximo">Maximo</span>
                                 <span class="num"><span id="dia_humidade_max">--</span><span class="un">%</span></span>
                             </div>
                         </div>
                         <svg id="grafico_dia_humidade" class="grafico humidade" viewBox="0 0 600 200"
-                             role="img" aria-label="Media de humidade"></svg>
+                             role="img" aria-label="Media de humidade" data-i-aria="aria_m_hum"></svg>
                     </div>
                 </div>
-                <p class="nota">Graficos: media de 15 em 15 min.</p>
+                <p class="nota" data-i="nota_dia">Graficos: media de 15 em 15 min.</p>
             </section>
 
             <section id="analise">
-                <h2>Analise</h2>
-                <p id="analise_nota" class="nota">A espera da analise...</p>
+                <h2 data-i="nav_analise">Analise</h2>
+                <p id="analise_nota" class="nota" data-i="espera_analise">A espera da analise...</p>
                 <div class="painel">
                     <table>
                         <tbody>
                         <tr>
-                            <th scope="row">Ambiente (media de 15 min)</th>
+                            <th scope="row" data-i="a_ambiente">Ambiente (media de 15 min)</th>
                             <td id="a_ambiente">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Temperatura</th>
+                            <th scope="row" data-i="temperatura">Temperatura</th>
                             <td id="a_temperatura">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Humidade</th>
+                            <th scope="row" data-i="humidade">Humidade</th>
                             <td id="a_humidade">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Sensor (ultimas 60 leituras)</th>
+                            <th scope="row" data-i="a_sensor">Sensor (ultimas 60 leituras)</th>
                             <td id="a_sensor">--</td>
                         </tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="nota">Ambiente: perigo, quente, frio, humido, seco ou normal. Sensor: normal, ruido, pico, deriva ou preso; "sem dados" ate haver 60 leituras.</p>
+                <p class="nota" data-i="nota_analise">Ambiente: perigo, quente, frio, humido, seco ou normal. Sensor: normal, ruido, pico, deriva ou preso; "sem dados" ate haver 60 leituras.</p>
             </section>
 
             <section id="sistema">
-                <h2>Sistema</h2>
-                <p id="sistema_nota" class="nota">A espera do estado do servidor...</p>
+                <h2 data-i="nav_sistema">Sistema</h2>
+                <p id="sistema_nota" class="nota" data-i="espera_sistema">A espera do estado do servidor...</p>
                 <div class="painel">
                     <table>
                         <tbody>
                         <tr>
-                            <th scope="row">Leituras guardadas</th>
+                            <th scope="row" data-i="s_leituras">Leituras guardadas</th>
                             <td id="s_leituras">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Primeira leitura</th>
+                            <th scope="row" data-i="s_primeira">Primeira leitura</th>
                             <td id="s_primeira">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Ultima leitura</th>
+                            <th scope="row" data-i="s_ultima">Ultima leitura</th>
                             <td id="s_ultima">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Retencao</th>
+                            <th scope="row" data-i="s_retencao">Retencao</th>
                             <td id="s_retencao">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Porta serie</th>
+                            <th scope="row" data-i="s_porta">Porta serie</th>
                             <td id="s_porta">--</td>
                         </tr>
                         <tr>
-                            <th scope="row">Arduino</th>
+                            <th scope="row" data-i="s_arduino">Arduino</th>
                             <td id="s_arduino">--</td>
                         </tr>
                     </tbody>
@@ -242,7 +243,7 @@
             </section>
 
             <footer>
-                <p class="nota">DHT22 num Arduino, dados guardados durante 7 dias.</p>
+                <p class="nota" data-i="rodape">DHT22 num Arduino, dados guardados durante 7 dias.</p>
             </footer>
         </main>
 
